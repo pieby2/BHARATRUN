@@ -1,0 +1,370 @@
+{
+  "name": "sandarbh_synthetic_indian_multidoc_v1",
+  "license": "CC0-1.0 / MIT (synthetic, zero real PII)",
+  "has_indic_font_rendered": false,
+  "pages": [
+    {
+      "page_id": "SYN_DL_MASTER_2025#p001",
+      "doc_id": "SYN_DL_MASTER_2025",
+      "page_no": 1,
+      "image_path": "data/synthetic_corpus/images/SYN_DL_MASTER_2025_p001.png",
+      "degraded_scan": false,
+      "has_table": false,
+      "reference_text_for_debug_only": "Master Direction SYN-DL-2025/04 effective 2025-04-15. Digital Lending KFS Norms. Up to Rs 5,00,000. Cooling-off period: 3 calendar days without penalty. Grievance SLA: acknowledge 48 hours, resolve within 30 calendar days. gro-support@synthetic-demo.example. Data localization within India."
+    },
+    {
+      "page_id": "SYN_DL_MASTER_2025#p002",
+      "doc_id": "SYN_DL_MASTER_2025",
+      "page_no": 2,
+      "image_path": "data/synthetic_corpus/images/SYN_DL_MASTER_2025_p002.png",
+      "degraded_scan": false,
+      "has_table": true,
+      "reference_text_for_debug_only": "Annex A Fee Table SYN-DL-2025/04. Nano Personal Credit cap Rs 50,000 max processing fee 2.5%. MSME Working Capital cap Rs 5,00,000 max processing fee 2.5%. Agri Input Bridge cap Rs 1,50,000 max processing fee 1.0% harvest grace 15 days. Education Fee Line cap Rs 2,00,000 max processing fee 1.5%."
+    },
+    {
+      "page_id": "SYN_DL_MASTER_2025#p003",
+      "doc_id": "SYN_DL_MASTER_2025",
+      "page_no": 3,
+      "image_path": "data/synthetic_corpus/images/SYN_DL_MASTER_2025_p003.png",
+      "degraded_scan": false,
+      "has_table": false,
+      "reference_text_for_debug_only": "LSP Compensation and Audit Obligations SYN-DL-2025/04. Repayments direct to Regulated Entity bank account. Annual compliance certificate by June 30. Audit log retention 8 years. Credit bureau updates within 7 calendar days."
+    },
+    {
+      "page_id": "SYN_DL_AMEND_2026#p001",
+      "doc_id": "SYN_DL_AMEND_2026",
+      "page_no": 1,
+      "image_path": "data/synthetic_corpus/images/SYN_DL_AMEND_2026_p001.png",
+      "degraded_scan": false,
+      "has_table": true,
+      "reference_text_for_debug_only": "Amending Circular SYN-DL-2026/11 dated 2026-08-10 explicitly supersedes SYN-DL-2025/04. Revised Cooling-Off Period: 5 business days (was 3 calendar days). Revised Grievance SLA: 15 business days (was 30 calendar days). Max Processing Fee for MSME and Nano reduced from 2.5% to 1.5% of principal."
+    },
+    {
+      "page_id": "SYN_DL_AMEND_2026#p002",
+      "doc_id": "SYN_DL_AMEND_2026",
+      "page_no": 2,
+      "image_path": "data/synthetic_corpus/images/SYN_DL_AMEND_2026_p002.png",
+      "degraded_scan": false,
+      "has_table": false,
+      "reference_text_for_debug_only": "Transition Window SYN-DL-2026/11. Starting 2026-10-01 Key Fact Statement must be delivered in English and chosen scheduled regional language. Legacy loans before 2026-08-10 remain under 2025/04 caps."
+    },
+    {
+      "page_id": "SYN_SOLAR_RFP_2026#p001",
+      "doc_id": "SYN_SOLAR_RFP_2026",
+      "page_no": 1,
+      "image_path": "data/synthetic_corpus/images/SYN_SOLAR_RFP_2026_p001.png",
+      "degraded_scan": true,
+      "has_table": true,
+      "reference_text_for_debug_only": "RFP-GP-2026/88 issued 2026-06-01 Solar Irrigation Pump Installation 14 Gram Panchayats. Submission deadline 2026-07-05 17:00 IST. Turnover Rs 1.8 Crore. 3 HP: 40 units Rs 1,65,000 EMD Rs 28,000. 5 HP: 65 units Rs 2,48,000 EMD Rs 45,000. 7.5 HP: 25 units Rs 3,35,000 EMD Rs 60,000."
+    },
+    {
+      "page_id": "SYN_SOLAR_RFP_2026#p002",
+      "doc_id": "SYN_SOLAR_RFP_2026",
+      "page_no": 2,
+      "image_path": "data/synthetic_corpus/images/SYN_SOLAR_RFP_2026_p002.png",
+      "degraded_scan": false,
+      "has_table": false,
+      "reference_text_for_debug_only": "RFP-GP-2026/88 Milestones: 60% material delivery, 30% commissioning, 10% Year-1 uptime >=95%. Performance Bank Guarantee (PBG) 5% valid 62 months."
+    },
+    {
+      "page_id": "SYN_SOLAR_CORR_2026#p001",
+      "doc_id": "SYN_SOLAR_CORR_2026",
+      "page_no": 1,
+      "image_path": "data/synthetic_corpus/images/SYN_SOLAR_CORR_2026_p001.png",
+      "degraded_scan": false,
+      "has_table": true,
+      "reference_text_for_debug_only": "Corrigendum CORR-GP-2026/91 dated 2026-06-22 modifies RFP-GP-2026/88. Bid submission deadline extended to 2026-07-20 17:00 IST. 5 HP EMD reduced from Rs 45,000 to Rs 38,000. Minimum average annual turnover reduced from Rs 1.8 Crore to Rs 1.2 Crore."
+    },
+    {
+      "page_id": "SYN_BILINGUAL_NOTICE_2026#p001",
+      "doc_id": "SYN_BILINGUAL_NOTICE_2026",
+      "page_no": 1,
+      "image_path": "data/synthetic_corpus/images/SYN_BILINGUAL_NOTICE_2026_p001.png",
+      "degraded_scan": true,
+      "has_table": false,
+      "reference_text_for_debug_only": "NOT-SHG-2026/19 dated 2026-09-05. Gram Urja Micro-Grant 2026. Yojana Saransh (Hindi): Gram Urja Sookshma Anudan 2026 — Patra SHG ko 40% poonjigat sahayata. Registered Women SHGs 40% capital subsidy capped at Rs 3,20,000 per unit. Patrata Shartein (Hindi): Nyoonatam 2 varsh ka panjikrit karyakal aur pichle 12 maheenon ki audited bahi."
+    },
+    {
+      "page_id": "SYN_BILINGUAL_NOTICE_2026#p002",
+      "doc_id": "SYN_BILINGUAL_NOTICE_2026",
+      "page_no": 2,
+      "image_path": "data/synthetic_corpus/images/SYN_BILINGUAL_NOTICE_2026_p002.png",
+      "degraded_scan": false,
+      "has_table": false,
+      "reference_text_for_debug_only": "NOT-SHG-2026/19 Page 2. Documents required: SHG registration (min 2 yrs), 12 months audited ledger, vendor quotation, Gram Sabha resolution. Applications 2026-09-15 to 2026-11-30. Toll-free 1800-000-2026."
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "category": "single_doc_lookup",
+      "query": "What is the data localization rule specified in circular SYN-DL-2025/04?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p001"
+      ],
+      "expected_answer": "All borrower transaction logs and consent artifacts must remain stored on servers physically located within India.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "India",
+        "transaction logs"
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "single_doc_lookup",
+      "query": "By which annual date must each RDL submit its board-approved KFS compliance certificate, and how long are audit logs retained?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p003"
+      ],
+      "expected_answer": "June 30 every financial year; audit logs must be retained for 8 years.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "June 30",
+        "8 years"
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "single_doc_lookup",
+      "query": "Within how many calendar days must credit bureau updates be transmitted?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p003"
+      ],
+      "expected_answer": "7 calendar days of statement close.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "7"
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "single_doc_lookup",
+      "query": "From what date must lenders deliver the one-page Key Fact Statement in both English and a scheduled regional language?",
+      "gold_pages": [
+        "SYN_DL_AMEND_2026#p002"
+      ],
+      "expected_answer": "2026-10-01",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "2026-10-01"
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "single_doc_lookup",
+      "query": "What Performance Bank Guarantee percentage and validity period are required under RFP-GP-2026/88?",
+      "gold_pages": [
+        "SYN_SOLAR_RFP_2026#p002"
+      ],
+      "expected_answer": "5% of total contract value valid for 62 months from commissioning.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "5%",
+        "62"
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "table_reasoning",
+      "query": "In the 2025 Master Direction fee table, what is the ticket size cap and harvest grace window for Agri Input Bridge loans?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p002"
+      ],
+      "expected_answer": "Ticket size cap Rs 1,50,000, max processing fee 1.0%, 15 days harvest grace window.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "1,50,000",
+        "15"
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "table_reasoning",
+      "query": "Under Annex A of SYN-DL-2025/04, what is the max processing fee and ticket size cap for Education Fee Line loans?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p002"
+      ],
+      "expected_answer": "Rs 2,00,000 cap and 1.5% max processing fee.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "2,00,000",
+        "1.5%"
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "table_reasoning",
+      "query": "How many 7.5 HP AC Submersible pumps are being procured and what is the unit ceiling cost and EMD?",
+      "gold_pages": [
+        "SYN_SOLAR_RFP_2026#p001"
+      ],
+      "expected_answer": "25 units, unit ceiling cost Rs 3,35,000, EMD Rs 60,000.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "25",
+        "3,35,000",
+        "60,000"
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "table_reasoning",
+      "query": "What is the unit ceiling cost and quantity for 3 HP DC Surface pumps in tender RFP-GP-2026/88?",
+      "gold_pages": [
+        "SYN_SOLAR_RFP_2026#p001"
+      ],
+      "expected_answer": "40 units at unit ceiling cost Rs 1,65,000 with EMD Rs 28,000.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "40",
+        "1,65,000",
+        "28,000"
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "multi_doc_synthesis",
+      "query": "For a Nano Personal Credit loan disbursed on 2026-07-01 versus one disbursed on 2026-09-01, which processing fee cap applies to each?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p002",
+        "SYN_DL_AMEND_2026#p001",
+        "SYN_DL_AMEND_2026#p002"
+      ],
+      "expected_answer": "Loan disbursed 2026-07-01 remains under SYN-DL-2025/04 (2.5% cap); loan disbursed 2026-09-01 falls under SYN-DL-2026/11 (1.5% cap).",
+      "expected_status": "CONFLICT",
+      "must_include": [
+        "2.5%",
+        "1.5%"
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "multi_doc_synthesis",
+      "query": "What capital subsidy percentage, maximum cap, and application window apply to Women SHGs under Gram Urja Micro-Grant 2026 (NOT-SHG-2026/19)?",
+      "gold_pages": [
+        "SYN_BILINGUAL_NOTICE_2026#p001",
+        "SYN_BILINGUAL_NOTICE_2026#p002"
+      ],
+      "expected_answer": "40% capital subsidy capped at Rs 3,20,000; applications open 2026-09-15 to 2026-11-30.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "40%",
+        "3,20,000",
+        "2026-11-30"
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "multi_doc_synthesis",
+      "query": "What is the minimum SHG registration age and which four documents must be submitted under NOT-SHG-2026/19?",
+      "gold_pages": [
+        "SYN_BILINGUAL_NOTICE_2026#p001",
+        "SYN_BILINGUAL_NOTICE_2026#p002"
+      ],
+      "expected_answer": "Minimum 2 years registration; documents are SHG registration certificate, 12 months audited ledger summary, proforma vendor quotation, and Gram Sabha resolution.",
+      "expected_status": "ANSWERED",
+      "must_include": [
+        "2 years",
+        "audited ledger",
+        "Gram Sabha"
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "amendment_conflict",
+      "query": "What is the mandatory cooling-off period for digital loans across the 2025 Master Direction and the 2026 Amendment?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p001",
+        "SYN_DL_AMEND_2026#p001"
+      ],
+      "expected_answer": "Conflict: SYN-DL-2025/04 specified 3 calendar days, but SYN-DL-2026/11 (effective 2026-08-10) supersedes it with 5 business days.",
+      "expected_status": "CONFLICT",
+      "must_include": [
+        "3",
+        "5",
+        "SYN-DL-2026/11"
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "amendment_conflict",
+      "query": "What is the grievance redressal resolution SLA for digital lending complaints?",
+      "gold_pages": [
+        "SYN_DL_MASTER_2025#p001",
+        "SYN_DL_AMEND_2026#p001"
+      ],
+      "expected_answer": "Conflict: reduced from 30 calendar days (SYN-DL-2025/04) to 15 business days (SYN-DL-2026/11).",
+      "expected_status": "CONFLICT",
+      "must_include": [
+        "30",
+        "15"
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "amendment_conflict",
+      "query": "What is the bid submission deadline and minimum annual turnover for RFP-GP-2026/88?",
+      "gold_pages": [
+        "SYN_SOLAR_RFP_2026#p001",
+        "SYN_SOLAR_CORR_2026#p001"
+      ],
+      "expected_answer": "Conflict: original deadline 2026-07-05 and turnover Rs 1.8 Crore were amended by CORR-GP-2026/91 to 2026-07-20 at 17:00 IST and Rs 1.2 Crore.",
+      "expected_status": "CONFLICT",
+      "must_include": [
+        "2026-07-20",
+        "1.2"
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "amendment_conflict",
+      "query": "What EMD is required for the 5 HP AC Submersible solar pump lot?",
+      "gold_pages": [
+        "SYN_SOLAR_RFP_2026#p001",
+        "SYN_SOLAR_CORR_2026#p001"
+      ],
+      "expected_answer": "Conflict: RFP-GP-2026/88 listed Rs 45,000, superseded by CORR-GP-2026/91 reducing it to Rs 38,000.",
+      "expected_status": "CONFLICT",
+      "must_include": [
+        "45,000",
+        "38,000"
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "unanswerable_trap",
+      "query": "What is the maximum collateral LTV ratio permitted for commercial gold loans in SYN-DL-2026/11?",
+      "gold_pages": [],
+      "expected_answer": "Not present in the corpus — abstain.",
+      "expected_status": "ABSTAIN",
+      "must_include": []
+    },
+    {
+      "id": "q18",
+      "category": "unanswerable_trap",
+      "query": "Who won the final L1 financial bid award for the 5 HP solar pump tender RFP-GP-2026/88?",
+      "gold_pages": [],
+      "expected_answer": "Not present in the corpus — only RFP and Corrigendum exist, no award notice.",
+      "expected_status": "ABSTAIN",
+      "must_include": []
+    },
+    {
+      "id": "q19",
+      "category": "unanswerable_trap",
+      "query": "What is the GST HSN code charged on cold-storage compressors under Gram Urja notice NOT-SHG-2026/19?",
+      "gold_pages": [],
+      "expected_answer": "Not present in the corpus — abstain.",
+      "expected_status": "ABSTAIN",
+      "must_include": []
+    },
+    {
+      "id": "q20",
+      "category": "unanswerable_trap",
+      "query": "What is the exact Aadhaar number of the Nodal Grievance Redressal Officer?",
+      "gold_pages": [],
+      "expected_answer": "Not present in the corpus (and zero PII exists) — abstain.",
+      "expected_status": "ABSTAIN",
+      "must_include": []
+    }
+  ]
+}

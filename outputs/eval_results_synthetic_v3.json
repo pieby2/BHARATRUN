@@ -1,0 +1,216 @@
+[
+  {
+    "variant": "b0_naive_text",
+    "description": "B0: Digital text only (pypdf) -> fixed chunks -> dense retrieval -> text QA",
+    "n_queries": 20,
+    "recall_at_1": 0.6458,
+    "recall_at_3": 0.75,
+    "recall_at_5": 0.75,
+    "mrr": 0.875,
+    "ndcg_at_5": 0.7783,
+    "token_f1": 0.3904,
+    "key_fact_recall": 0.5729,
+    "citation_page_acc": 0.7857,
+    "conflict_recall": 0.4,
+    "trap_abstention_recall": 1.0,
+    "json_valid_rate": 1.0,
+    "avg_latency_s": 0.2556,
+    "failures": [
+      {
+        "id": "q08",
+        "type": "retrieval_miss",
+        "query": "How many 7.5 HP AC Submersible pumps are being procured and what is the unit ceiling cost and EMD?",
+        "gold": [
+          "SYN_SOLAR_RFP_2026#p001"
+        ],
+        "retrieved": [
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_DL_MASTER_2025#p002",
+          "SYN_SOLAR_RFP_2026#p002"
+        ]
+      },
+      {
+        "id": "q09",
+        "type": "retrieval_miss",
+        "query": "What is the unit ceiling cost and quantity for 3 HP DC Surface pumps in tender RFP-GP-2026/88?",
+        "gold": [
+          "SYN_SOLAR_RFP_2026#p001"
+        ],
+        "retrieved": [
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_DL_MASTER_2025#p002",
+          "SYN_SOLAR_RFP_2026#p002"
+        ]
+      },
+      {
+        "id": "q10",
+        "type": "missed_conflict",
+        "query": "For a Nano Personal Credit loan disbursed on 2026-07-01 versus one disbursed on 2026-09-01, which processing fee cap applies to each?",
+        "pred_status": "ANSWERED"
+      },
+      {
+        "id": "q11",
+        "type": "retrieval_miss",
+        "query": "What capital subsidy percentage, maximum cap, and application window apply to Women SHGs under Gram Urja Micro-Grant 2026 (NOT-SHG-2026/19)?",
+        "gold": [
+          "SYN_BILINGUAL_NOTICE_2026#p001",
+          "SYN_BILINGUAL_NOTICE_2026#p002"
+        ],
+        "retrieved": [
+          "SYN_BILINGUAL_NOTICE_2026#p002",
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_DL_MASTER_2025#p002"
+        ]
+      },
+      {
+        "id": "q12",
+        "type": "retrieval_miss",
+        "query": "What is the minimum SHG registration age and which four documents must be submitted under NOT-SHG-2026/19?",
+        "gold": [
+          "SYN_BILINGUAL_NOTICE_2026#p001",
+          "SYN_BILINGUAL_NOTICE_2026#p002"
+        ],
+        "retrieved": [
+          "SYN_BILINGUAL_NOTICE_2026#p002",
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_DL_AMEND_2026#p001"
+        ]
+      },
+      {
+        "id": "q15",
+        "type": "retrieval_miss",
+        "query": "What is the bid submission deadline and minimum annual turnover for RFP-GP-2026/88?",
+        "gold": [
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_SOLAR_RFP_2026#p001"
+        ],
+        "retrieved": [
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_SOLAR_RFP_2026#p002",
+          "SYN_BILINGUAL_NOTICE_2026#p002"
+        ]
+      },
+      {
+        "id": "q15",
+        "type": "missed_conflict",
+        "query": "What is the bid submission deadline and minimum annual turnover for RFP-GP-2026/88?",
+        "pred_status": "ANSWERED"
+      },
+      {
+        "id": "q16",
+        "type": "retrieval_miss",
+        "query": "What EMD is required for the 5 HP AC Submersible solar pump lot?",
+        "gold": [
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_SOLAR_RFP_2026#p001"
+        ],
+        "retrieved": [
+          "SYN_SOLAR_CORR_2026#p001",
+          "SYN_DL_MASTER_2025#p001",
+          "SYN_DL_AMEND_2026#p001"
+        ]
+      },
+      {
+        "id": "q16",
+        "type": "missed_conflict",
+        "query": "What EMD is required for the 5 HP AC Submersible solar pump lot?",
+        "pred_status": "ABSTAIN"
+      }
+    ]
+  },
+  {
+    "variant": "b1_patram_dense",
+    "description": "B1: Patram 1.5 Markdown -> fixed chunks -> dense only -> text-only QA",
+    "n_queries": 20,
+    "recall_at_1": 0.6458,
+    "recall_at_3": 0.9792,
+    "recall_at_5": 0.9792,
+    "mrr": 0.9271,
+    "ndcg_at_5": 0.926,
+    "token_f1": 0.6345,
+    "key_fact_recall": 0.9167,
+    "citation_page_acc": 0.9583,
+    "conflict_recall": 1.0,
+    "trap_abstention_recall": 1.0,
+    "json_valid_rate": 1.0,
+    "avg_latency_s": 0.2611,
+    "failures": [
+      {
+        "id": "q10",
+        "type": "retrieval_miss",
+        "query": "For a Nano Personal Credit loan disbursed on 2026-07-01 versus one disbursed on 2026-09-01, which processing fee cap applies to each?",
+        "gold": [
+          "SYN_DL_AMEND_2026#p001",
+          "SYN_DL_AMEND_2026#p002",
+          "SYN_DL_MASTER_2025#p002"
+        ],
+        "retrieved": [
+          "SYN_DL_AMEND_2026#p001",
+          "SYN_DL_MASTER_2025#p002",
+          "SYN_SOLAR_CORR_2026#p001"
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "b2_hybrid_text",
+    "description": "B2: Patram 1.5 OCR 3.0 atomic tables -> BM25+Dense RRF -> text-only QA",
+    "n_queries": 20,
+    "recall_at_1": 0.5208,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.8646,
+    "ndcg_at_5": 0.8945,
+    "token_f1": 0.6617,
+    "key_fact_recall": 0.9479,
+    "citation_page_acc": 0.96,
+    "conflict_recall": 0.8,
+    "trap_abstention_recall": 1.0,
+    "json_valid_rate": 1.0,
+    "avg_latency_s": 0.2595,
+    "failures": [
+      {
+        "id": "q10",
+        "type": "missed_conflict",
+        "query": "For a Nano Personal Credit loan disbursed on 2026-07-01 versus one disbursed on 2026-09-01, which processing fee cap applies to each?",
+        "pred_status": "ANSWERED"
+      }
+    ]
+  },
+  {
+    "variant": "b3_sandarbh",
+    "description": "B3 (Sandarbh): OCR 3.0 atomic tables + metadata -> BM25+Dense RRF + amendment link expansion -> Multi-Image Patram QA + Conflict Alert + Abstention",
+    "n_queries": 20,
+    "recall_at_1": 0.5208,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.8646,
+    "ndcg_at_5": 0.8945,
+    "token_f1": 0.5428,
+    "key_fact_recall": 0.9792,
+    "citation_page_acc": 0.9583,
+    "conflict_recall": 1.0,
+    "trap_abstention_recall": 1.0,
+    "json_valid_rate": 1.0,
+    "avg_latency_s": 2.3604,
+    "failures": []
+  },
+  {
+    "variant": "b4_sandarbh_rerank",
+    "description": "B4 (Sandarbh + Rerank): OCR 3.0 atomic tables -> BM25+BGE-M3 RRF -> BAAI/bge-reranker-v2-m3 cross-encoder (CPU) + amendment links + Multi-Image QA",
+    "n_queries": 20,
+    "recall_at_1": 0.7708,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_5": 1.0,
+    "token_f1": 0.5292,
+    "key_fact_recall": 0.9167,
+    "citation_page_acc": 1.0,
+    "conflict_recall": 1.0,
+    "trap_abstention_recall": 1.0,
+    "json_valid_rate": 1.0,
+    "avg_latency_s": 19.6702,
+    "failures": []
+  }
+]

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.env
+*.pem
+hf_token.txt
+
+# Generated runtime artifacts (keep lightweight cached eval JSONL if committing submission)
+data/raw_pdfs/
+data/cache_images/
+outputs/runs_tmp/
+.streamlit/secrets.toml

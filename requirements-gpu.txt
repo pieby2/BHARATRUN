@@ -1,0 +1,13 @@
+# Install on Kaggle / Colab GPU runtime (do NOT pin torch — keep runtime CUDA build)
+# Patram 1.5 custom processor/RoPE code requires transformers 4.57.x (<5.0.0).
+# FlagEmbedding is intentionally avoided because it pins older transformers and breaks Patram 1.5.
+transformers>=4.57.0,<5.0.0
+huggingface_hub>=0.26.0,<1.0.0
+accelerate>=1.0.0
+bitsandbytes>=0.45.0
+sentence-transformers>=3.0.0
+datasets>=3.0.0
+# Optional OCR baseline for B0 comparison (uncomment if desired):
+# pytesseract>=0.3.13
+# Optional visual late-interaction reranker (ColQwen2/Byaldi, A100/L4 recommended):
+# byaldi>=0.0.7

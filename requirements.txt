@@ -1,0 +1,10 @@
+# Lightweight CPU / eval / UI dependencies (safe on Windows, Linux, Kaggle, Colab)
+pillow>=10.0.0
+numpy>=1.24.0
+pypdfium2>=4.25.0
+pypdf>=4.0.0
+requests>=2.31.0
+tqdm>=4.66.0
+streamlit>=1.36.0
+pandas>=2.0.0
+pydantic>=2.5.0

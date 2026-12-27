@@ -1,0 +1,409 @@
+[
+  {
+    "variant": "b1_patram_dense",
+    "description": "B1: Patram 1.5 Markdown -> fixed chunks -> dense only -> text-only QA",
+    "n_queries": 40,
+    "recall_at_1": 0.7,
+    "recall_at_3": 0.85,
+    "recall_at_5": 0.85,
+    "mrr": 0.775,
+    "ndcg_at_5": 0.7946,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "json_valid_rate": null,
+    "avg_latency_s": 0.2249,
+    "failures": [
+      {
+        "id": "vidore_003",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "484d5ab2adc070a942f822421537bb3b#p001"
+        ],
+        "retrieved": [
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001",
+          "2f7d749e5b10203f268b5c1ef8f54a6b#p001"
+        ]
+      },
+      {
+        "id": "vidore_014",
+        "type": "retrieval_miss",
+        "query": "What is the topic of this note?",
+        "gold": [
+          "9acc7faf491d7a0ed461977c9e5cbcbb#p001"
+        ],
+        "retrieved": [
+          "2f7d749e5b10203f268b5c1ef8f54a6b#p001",
+          "1cc3d0517b2508eb255a753e58210447#p001",
+          "832f8af1730c8f79e9d70fc20c3e9ed5#p001"
+        ]
+      },
+      {
+        "id": "vidore_015",
+        "type": "retrieval_miss",
+        "query": "What are the US$ values for 2015 to 2018 translated for?",
+        "gold": [
+          "504d01c4bb83fc6d346c56fee69948cc#p001"
+        ],
+        "retrieved": [
+          "293279f81a05c9d75adf2cc2ef06ec35#p001",
+          "3bc56f70cde651e32174d253d96d739c#p001",
+          "8f88cc6a1780582fa50c0b8318c2fb38#p001"
+        ]
+      },
+      {
+        "id": "vidore_030",
+        "type": "retrieval_miss",
+        "query": "What was the Acquisition of Commercialization Rights related to?",
+        "gold": [
+          "dd72572fa20be30bb762c6d9646ca39d#p001"
+        ],
+        "retrieved": [
+          "1bcc157b8f0fb5225f4f574489e4c8a1#p001",
+          "22be2fdb6d29626851b25f7a53fada57#p001",
+          "6ba2031f27ef9758e452677e8396e806#p001"
+        ]
+      },
+      {
+        "id": "vidore_031",
+        "type": "retrieval_miss",
+        "query": "When did Roper enter into a five-year $2.5 billion unsecured credit facility? ",
+        "gold": [
+          "1291daaa275e574a7fd08db3068b388a#p001"
+        ],
+        "retrieved": [
+          "8c030fa477c7b599077d076bcb5b0e13#p001",
+          "2f7d749e5b10203f268b5c1ef8f54a6b#p001",
+          "0551beccb943904e051f6f2a1519bd3a#p001"
+        ]
+      },
+      {
+        "id": "vidore_038",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "b3d63fb06110ad7e91c9e765227c1d27#p001"
+        ],
+        "retrieved": [
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001",
+          "2f7d749e5b10203f268b5c1ef8f54a6b#p001"
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "ablation_bm25_only",
+    "description": "Ablation: OCR 3.0 atomic tables -> BM25 only (no dense)",
+    "n_queries": 40,
+    "recall_at_1": 0.875,
+    "recall_at_3": 0.925,
+    "recall_at_5": 0.925,
+    "mrr": 0.9,
+    "ndcg_at_5": 0.9065,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "json_valid_rate": null,
+    "avg_latency_s": 0.0009,
+    "failures": [
+      {
+        "id": "vidore_003",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "484d5ab2adc070a942f822421537bb3b#p001"
+        ],
+        "retrieved": [
+          "1cc3d0517b2508eb255a753e58210447#p001",
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      },
+      {
+        "id": "vidore_014",
+        "type": "retrieval_miss",
+        "query": "What is the topic of this note?",
+        "gold": [
+          "9acc7faf491d7a0ed461977c9e5cbcbb#p001"
+        ],
+        "retrieved": [
+          "dc9d58a4e24a74d52f719372c1a16e7f#p001",
+          "5208576a85192612b24f629769981aa8#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      },
+      {
+        "id": "vidore_038",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "b3d63fb06110ad7e91c9e765227c1d27#p001"
+        ],
+        "retrieved": [
+          "1cc3d0517b2508eb255a753e58210447#p001",
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "b2_hybrid_text",
+    "description": "B2: Patram 1.5 OCR 3.0 atomic tables -> BM25+Dense RRF -> text-only QA",
+    "n_queries": 40,
+    "recall_at_1": 0.675,
+    "recall_at_3": 0.875,
+    "recall_at_5": 0.875,
+    "mrr": 0.7708,
+    "ndcg_at_5": 0.7979,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "json_valid_rate": null,
+    "avg_latency_s": 0.2309,
+    "failures": [
+      {
+        "id": "vidore_003",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "484d5ab2adc070a942f822421537bb3b#p001"
+        ],
+        "retrieved": [
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "160a79e59f966afa764e2aff7e470e2d#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      },
+      {
+        "id": "vidore_014",
+        "type": "retrieval_miss",
+        "query": "What is the topic of this note?",
+        "gold": [
+          "9acc7faf491d7a0ed461977c9e5cbcbb#p001"
+        ],
+        "retrieved": [
+          "dc9d58a4e24a74d52f719372c1a16e7f#p001",
+          "5208576a85192612b24f629769981aa8#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      },
+      {
+        "id": "vidore_030",
+        "type": "retrieval_miss",
+        "query": "What was the Acquisition of Commercialization Rights related to?",
+        "gold": [
+          "dd72572fa20be30bb762c6d9646ca39d#p001"
+        ],
+        "retrieved": [
+          "6ba2031f27ef9758e452677e8396e806#p001",
+          "1bcc157b8f0fb5225f4f574489e4c8a1#p001",
+          "484d5ab2adc070a942f822421537bb3b#p001"
+        ]
+      },
+      {
+        "id": "vidore_031",
+        "type": "retrieval_miss",
+        "query": "When did Roper enter into a five-year $2.5 billion unsecured credit facility? ",
+        "gold": [
+          "1291daaa275e574a7fd08db3068b388a#p001"
+        ],
+        "retrieved": [
+          "8c030fa477c7b599077d076bcb5b0e13#p001",
+          "0551beccb943904e051f6f2a1519bd3a#p001",
+          "5208576a85192612b24f629769981aa8#p001"
+        ]
+      },
+      {
+        "id": "vidore_038",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "b3d63fb06110ad7e91c9e765227c1d27#p001"
+        ],
+        "retrieved": [
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "160a79e59f966afa764e2aff7e470e2d#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "b3_sandarbh",
+    "description": "B3 (Sandarbh): OCR 3.0 atomic tables + metadata -> BM25+Dense RRF + amendment link expansion -> Multi-Image Patram QA + Conflict Alert + Abstention",
+    "n_queries": 40,
+    "recall_at_1": 0.675,
+    "recall_at_3": 0.875,
+    "recall_at_5": 0.875,
+    "mrr": 0.7708,
+    "ndcg_at_5": 0.7979,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "json_valid_rate": null,
+    "avg_latency_s": 0.2318,
+    "failures": [
+      {
+        "id": "vidore_003",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "484d5ab2adc070a942f822421537bb3b#p001"
+        ],
+        "retrieved": [
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "160a79e59f966afa764e2aff7e470e2d#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      },
+      {
+        "id": "vidore_014",
+        "type": "retrieval_miss",
+        "query": "What is the topic of this note?",
+        "gold": [
+          "9acc7faf491d7a0ed461977c9e5cbcbb#p001"
+        ],
+        "retrieved": [
+          "dc9d58a4e24a74d52f719372c1a16e7f#p001",
+          "5208576a85192612b24f629769981aa8#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      },
+      {
+        "id": "vidore_030",
+        "type": "retrieval_miss",
+        "query": "What was the Acquisition of Commercialization Rights related to?",
+        "gold": [
+          "dd72572fa20be30bb762c6d9646ca39d#p001"
+        ],
+        "retrieved": [
+          "6ba2031f27ef9758e452677e8396e806#p001",
+          "1bcc157b8f0fb5225f4f574489e4c8a1#p001",
+          "484d5ab2adc070a942f822421537bb3b#p001"
+        ]
+      },
+      {
+        "id": "vidore_031",
+        "type": "retrieval_miss",
+        "query": "When did Roper enter into a five-year $2.5 billion unsecured credit facility? ",
+        "gold": [
+          "1291daaa275e574a7fd08db3068b388a#p001"
+        ],
+        "retrieved": [
+          "8c030fa477c7b599077d076bcb5b0e13#p001",
+          "0551beccb943904e051f6f2a1519bd3a#p001",
+          "5208576a85192612b24f629769981aa8#p001"
+        ]
+      },
+      {
+        "id": "vidore_038",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "b3d63fb06110ad7e91c9e765227c1d27#p001"
+        ],
+        "retrieved": [
+          "7c1a0fac586f2de1336256cc0bf74e68#p001",
+          "160a79e59f966afa764e2aff7e470e2d#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001"
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "b4_sandarbh_rerank",
+    "description": "B4 (Sandarbh + Rerank): OCR 3.0 atomic tables -> BM25+BGE-M3 RRF -> BAAI/bge-reranker-v2-m3 cross-encoder (CPU) + amendment links + Multi-Image QA",
+    "n_queries": 40,
+    "recall_at_1": 0.8,
+    "recall_at_3": 0.875,
+    "recall_at_5": 0.875,
+    "mrr": 0.8375,
+    "ndcg_at_5": 0.8473,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "json_valid_rate": null,
+    "avg_latency_s": 8.5312,
+    "failures": [
+      {
+        "id": "vidore_003",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "484d5ab2adc070a942f822421537bb3b#p001"
+        ],
+        "retrieved": [
+          "1cc3d0517b2508eb255a753e58210447#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001",
+          "7c1a0fac586f2de1336256cc0bf74e68#p001"
+        ]
+      },
+      {
+        "id": "vidore_014",
+        "type": "retrieval_miss",
+        "query": "What is the topic of this note?",
+        "gold": [
+          "9acc7faf491d7a0ed461977c9e5cbcbb#p001"
+        ],
+        "retrieved": [
+          "dc9d58a4e24a74d52f719372c1a16e7f#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001",
+          "5208576a85192612b24f629769981aa8#p001"
+        ]
+      },
+      {
+        "id": "vidore_030",
+        "type": "retrieval_miss",
+        "query": "What was the Acquisition of Commercialization Rights related to?",
+        "gold": [
+          "dd72572fa20be30bb762c6d9646ca39d#p001"
+        ],
+        "retrieved": [
+          "6ba2031f27ef9758e452677e8396e806#p001",
+          "1bcc157b8f0fb5225f4f574489e4c8a1#p001",
+          "33295076b558d53b86fd6e5537022af6#p001"
+        ]
+      },
+      {
+        "id": "vidore_031",
+        "type": "retrieval_miss",
+        "query": "When did Roper enter into a five-year $2.5 billion unsecured credit facility? ",
+        "gold": [
+          "1291daaa275e574a7fd08db3068b388a#p001"
+        ],
+        "retrieved": [
+          "0551beccb943904e051f6f2a1519bd3a#p001",
+          "8c030fa477c7b599077d076bcb5b0e13#p001",
+          "2f7d749e5b10203f268b5c1ef8f54a6b#p001"
+        ]
+      },
+      {
+        "id": "vidore_038",
+        "type": "retrieval_miss",
+        "query": "What does the table show?",
+        "gold": [
+          "b3d63fb06110ad7e91c9e765227c1d27#p001"
+        ],
+        "retrieved": [
+          "1cc3d0517b2508eb255a753e58210447#p001",
+          "c1cc798b575a99c9d13a83e21df88ff9#p001",
+          "7c1a0fac586f2de1336256cc0bf74e68#p001"
+        ]
+      }
+    ]
+  }
+]

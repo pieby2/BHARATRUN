@@ -1,0 +1,76 @@
+[
+  {
+    "variant": "b1_patram_dense",
+    "description": "B1: Patram 1.5 Markdown -> fixed chunks -> dense only -> text-only QA",
+    "n_queries": 20,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.85,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "avg_latency_s": 0.23,
+    "failures": []
+  },
+  {
+    "variant": "ablation_bm25_only",
+    "description": "Ablation: OCR 3.0 atomic tables -> BM25 only (no dense)",
+    "n_queries": 20,
+    "recall_at_3": 0.95,
+    "recall_at_5": 0.95,
+    "mrr": 0.9167,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "avg_latency_s": 0.0001,
+    "failures": [
+      {
+        "id": "vidore_010",
+        "type": "retrieval_miss",
+        "query": "How much did the total licensing revenue decreased from 2018 to 2019?",
+        "gold": [
+          "22be2fdb6d29626851b25f7a53fada57#p001"
+        ],
+        "retrieved": [
+          "484d5ab2adc070a942f822421537bb3b#p001",
+          "c9a90a9fcd85be9a6c273b539cd53163#p001",
+          "637fab7088ea6c78a5dba55f17e833bd#p001"
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "b2_hybrid_text",
+    "description": "B2: Patram 1.5 OCR 3.0 atomic tables -> BM25+Dense RRF -> text-only QA",
+    "n_queries": 20,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.8167,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "avg_latency_s": 0.23,
+    "failures": []
+  },
+  {
+    "variant": "b3_sandarbh",
+    "description": "B3 (Sandarbh): OCR 3.0 atomic tables + metadata -> BM25+Dense RRF + amendment link expansion -> Multi-Image Patram QA + Conflict Alert + Abstention",
+    "n_queries": 20,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.8167,
+    "token_f1": null,
+    "key_fact_recall": null,
+    "citation_page_acc": null,
+    "conflict_recall": null,
+    "trap_abstention_recall": null,
+    "avg_latency_s": 0.2265,
+    "failures": []
+  }
+]
