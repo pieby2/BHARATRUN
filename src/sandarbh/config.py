@@ -43,7 +43,7 @@ class SandarbhConfig:
     render_dpi: int = 175
     max_new_tokens_parse: int = 1536
     max_new_tokens_meta: int = 512
-    max_new_tokens_qa: int = 512
+    max_new_tokens_qa: int = 896
     top_k_chunks: int = 8
     top_k_pages: int = 4
     rrf_k: int = 60

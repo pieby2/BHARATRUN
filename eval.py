@@ -49,7 +49,7 @@ _VARIANTS = [
 
 
 def _tokenize_simple(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", text.lower())
+    return re.findall(r"[a-z0-9]+|[\u0900-\u0d7f]+", text.lower())
 
 
 def token_f1(pred: str, gold: str) -> float:
@@ -82,8 +82,13 @@ def load_synthetic_dataset(corpus_dir: Path, pages_cache: Path, client: PatramCl
         generate_corpus(corpus_dir)
 
     gt = json.loads(gt_path.read_text(encoding="utf-8"))
+    if client.backend == "cache":
+        from sandarbh.replay import Recording
+        if corpus_dir.resolve() != (ROOT / "data/synthetic_corpus").resolve():
+            raise ValueError("Use live ingestion for a custom corpus.")
+        Recording(pages_cache.parent)
     cached = load_pages_jsonl(pages_cache)
-    if cached and len(cached) == len(gt["pages"]):
+    if client.backend == "cache" and [p.page_id for p in cached] == [e["page_id"] for e in gt["pages"]]:
         pages = cached
         print(f"[eval] Loaded {len(pages)} cached PageArtifacts from {pages_cache}")
     else:
@@ -190,7 +195,7 @@ def load_vidore_tatdqa(
             seen_pages.add(page_id)
             if not img_path.exists():
                 row["image"].convert("RGB").save(img_path, format="PNG")
-            if page_id in cached:
+            if client.backend == "cache" and page_id in cached:
                 pages.append(cached[page_id])
             else:
                 art = parse_page(doc_id=doc_id, page_no=page_no, image_path=img_path, client=client, config=cfg)
@@ -249,15 +254,24 @@ def score_variant(
     latencies: list[float] = []
     failures: list[dict[str, Any]] = []
 
+    hits_before = client.cache_hits
+    calls_before = len(client.live_seconds)
+    audit = []
     for q in queries:
         t0 = time.perf_counter()
         res = run_query(variant, q["query"], page_map, client, cfg, skip_generation=skip_generation)
-        latencies.append(round(res.latency_s or (time.perf_counter() - t0), 4))
+        latencies.append(round(time.perf_counter() - t0, 4))
 
         gold_pages = set(q.get("gold_pages") or [])
         retr_ids = [r.page_id for r in res.retrieved_pages]
         expected_status = q.get("expected_status", "ANSWERED")
 
+        audit.append({"method": "retrieval" if skip_generation else res.evidence_method,
+                      "wall_s": latencies[-1], "retries": res.retries,
+                      "signals": [r.signals for r in res.retrieved_pages], "id": q["id"], "question": q["query"], "expected": expected_status,
+                      "predicted": None if skip_generation else res.status, "pages": retr_ids,
+                      "gold_pages": sorted(gold_pages), "answer": res.answer,
+                      "citations": res.to_dict()["citations"], "conflicts": res.to_dict()["conflicts"]})
         if res.status == "ABSTAIN":
             pred_abstained_n += 1
 
@@ -269,6 +283,8 @@ def score_variant(
                 failures.append({"id": q["id"], "type": "false_answer_on_trap", "query": q["query"], "pred_status": res.status})
             continue
 
+        if not skip_generation and res.status != expected_status and expected_status == "ANSWERED":
+            failures.append({"id": q["id"], "type": "unexpected_status", "pred_status": res.status})
         if gold_pages:
             answerable_n += 1
             hit1 = len(gold_pages & set(retr_ids[:1])) / len(gold_pages)
@@ -296,7 +312,7 @@ def score_variant(
 
         if expected_status == "CONFLICT":
             conflict_n += 1
-            if res.status == "CONFLICT" or len(res.conflicts) > 0:
+            if res.status == "CONFLICT":
                 conflict_caught += 1
             elif not skip_generation:
                 failures.append({"id": q["id"], "type": "missed_conflict", "query": q["query"], "pred_status": res.status})
@@ -310,10 +326,12 @@ def score_variant(
             for cit in res.citations:
                 cit_total += 1
                 cid = f"{cit.doc_id}#p{cit.page_no:03d}"
-                if cid in gold_pages:
+                if cid in gold_pages and cit.verified_in_context:
                     cit_hits += 1
 
     metrics: dict[str, Any] = {
+        "cache_hits": client.cache_hits - hits_before,
+        "live_call_seconds": client.live_seconds[calls_before:],
         "variant": variant_name,
         "description": variant.description,
         "n_queries": len(queries),
@@ -324,12 +342,16 @@ def score_variant(
         "ndcg_at_5": round(ndcg5_sum / max(1, answerable_n), 4),
         "token_f1": None if skip_generation else round(f1_sum / max(1, answerable_n), 4),
         "key_fact_recall": None if skip_generation else round(kf_sum / max(1, answerable_n), 4),
-        "citation_page_acc": None if (skip_generation or cit_total == 0) else round(cit_hits / cit_total, 4),
+        "matched_quote_gold_page_rate": None if (skip_generation or cit_total == 0) else round(cit_hits / cit_total, 4),
         "conflict_recall": None if (skip_generation or conflict_n == 0) else round(conflict_caught / conflict_n, 4),
         "trap_abstention_recall": None if (skip_generation or trap_n == 0) else round(trap_abstained / trap_n, 4),
         "json_valid_rate": None if (skip_generation or gen_total == 0) else round(json_valid_hits / gen_total, 4),
         "avg_latency_s": round(sum(latencies) / max(1, len(latencies)), 4),
-        "failures": failures[:10],
+        "failures": failures,
+        "retrieval_backend": ("recorded" if getattr(client, "recording", None) else
+                              variant.retriever.dense.backend_name if variant.retriever.dense else "bm25"),
+        "reranker_loaded": variant.retriever._reranker is not None,
+        "audit": audit,
     }
     return metrics
 
@@ -351,14 +373,14 @@ def format_markdown_table(results: list[dict[str, Any]], backend: str, retrieval
         return "—" if v is None else f"{v:.3f}"
 
     lines = [
-        banner + "| Variant | R@1 | R@3 | R@5 | MRR | NDCG@5 | Token F1 | Key-Fact | Cit Acc | Conflict | Abstain | JSON OK | Lat (s) |",
+        banner + "| Variant | R@1 | R@3 | R@5 | MRR | NDCG@5 | Token F1 | Key-Fact | Quote + page | Conflict | Abstain | JSON OK | Lat (s) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for r in results:
         lines.append(
             f"| `{r['variant']}` | {_fmt(r.get('recall_at_1'))} | {_fmt(r['recall_at_3'])} | {_fmt(r['recall_at_5'])} | "
             f"{_fmt(r['mrr'])} | {_fmt(r.get('ndcg_at_5'))} | {_fmt(r['token_f1'])} | {_fmt(r['key_fact_recall'])} | "
-            f"{_fmt(r['citation_page_acc'])} | {_fmt(r['conflict_recall'])} | {_fmt(r['trap_abstention_recall'])} | "
+            f"{_fmt(r['matched_quote_gold_page_rate'])} | {_fmt(r['conflict_recall'])} | {_fmt(r['trap_abstention_recall'])} | "
             f"{_fmt(r.get('json_valid_rate'))} | {r['avg_latency_s']:.3f} |"
         )
     return "\n".join(lines)
@@ -376,10 +398,12 @@ def main() -> None:
     parser.add_argument("--variants", nargs="*", default=_VARIANTS)
     parser.add_argument("--retrieval_only", action="store_true", help="Skip QA generation (fast IR eval).")
     parser.add_argument("--force_dense_fallback", action="store_true", help="Use offline char n-gram fallback instead of BGE-M3.")
-    parser.add_argument("--enable_reranker", action="store_true", help="Enable Qwen3-Reranker-0.6B cross-encoder rerank.")
+    parser.add_argument("--enable_reranker", action="store_true", help="Enable BGE reranking across eligible variants. For a fair comparison use the B4 variant alone.")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
+    if args.backend in ("hf", "vllm") and out_dir.resolve() == (ROOT / "outputs").resolve():
+        out_dir = out_dir / "runs_tmp" / "live"
     cache_dir = out_dir / "cache"
     out_dir.mkdir(parents=True, exist_ok=True)
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -394,38 +418,71 @@ def main() -> None:
     client = PatramClient(cfg)
     print(f"[eval] Dataset={args.dataset} | Backend={client.backend} | Hardware={client.hw.description}")
 
+    if client.backend == "hf" and args.backend == "auto" and out_dir.resolve() == (ROOT / "outputs").resolve():
+        out_dir = out_dir / "runs_tmp" / "live"
+        cache_dir = out_dir / "cache"
+        cfg.cache_dir = str(cache_dir)
+        client = PatramClient(cfg)
     pages_cache = cache_dir / f"pages_{args.dataset}.jsonl"
     if args.dataset == "synthetic":
         pages, queries = load_synthetic_dataset(Path(args.corpus_dir), pages_cache, client, cfg)
     else:
         pages, queries = load_vidore_tatdqa(out_dir, args.vidore_limit, pages_cache, client, cfg)
 
-    results = [
-        score_variant(
-            v_name,
-            pages,
-            queries,
-            client,
-            cfg,
-            skip_generation=args.retrieval_only,
-            force_dense_fallback=args.force_dense_fallback,
-        )
-        for v_name in args.variants
-    ]
+    replay = args.dataset == "synthetic" and client.backend == "cache" and not args.retrieval_only
+    if replay:
+        from sandarbh.replay import Recording
+        if Path(args.corpus_dir).resolve() != (ROOT / "data/synthetic_corpus").resolve():
+            parser.error("Recorded QA only supports the bundled corpus")
+        client.recording = Recording(cache_dir)
+        args.force_dense_fallback = True
+        if args.variants is _VARIANTS:
+            args.variants = ["b0_naive_text", "b1_patram_dense", "b3_sandarbh"]
+    results = []
+    cfg._eval_indexes = {}
+    report_dir = out_dir
+    if replay or args.retrieval_only or client.backend == "mock":
+        report_dir /= "runs_tmp"
+        report_dir /= "replay" if replay else "retrieval" if args.retrieval_only else "mock"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    for v_name in args.variants:
+        result = score_variant(v_name, pages, queries, client, cfg,
+                               skip_generation=args.retrieval_only,
+                               force_dense_fallback=args.force_dense_fallback)
+        results.append(result)
+        if client.backend == "hf":
+            import torch
+            result["process_peak_mib"] = {f"{i} {torch.cuda.get_device_name(i)}":
+                round(torch.cuda.max_memory_allocated(i)/2**20, 1) for i in range(torch.cuda.device_count())}
+            dest = report_dir / f"checkpoint_{v_name}.json"
+            tmp = dest.with_suffix(".tmp")
+            tmp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf8")
+            tmp.replace(dest)
 
     md_table = format_markdown_table(results, backend=client.backend, retrieval_only=args.retrieval_only)
+    if replay:
+        md_table = "> Recorded contexts and Patram responses, rescored offline. Latency measures replay only.\n\n" + md_table
     print("\n" + md_table + "\n")
 
     payload = {
         "dataset": args.dataset,
         "backend": client.backend,
         "model_id": cfg.model_id,
-        "embedding_model_id": cfg.embedding_model_id,
+        "hardware": client.hw.description,
+        "quantization_setting": args.quantization,
+        "cache_hits": client.cache_hits,
+        "first_live_call_s": client.live_seconds[0] if client.live_seconds else None,
+        "later_live_calls_s": client.live_seconds[1:],
+        "recorded_contexts": replay,
+        "embedding_model_id": cfg.embedding_model_id if any(r["retrieval_backend"] == cfg.embedding_model_id for r in results) else None,
         "retrieval_only": args.retrieval_only,
         "n_pages": len(pages),
         "n_queries": len(queries),
         "results": results,
     }
+    if replay or args.retrieval_only or client.backend == "mock":
+        out_dir = out_dir / "runs_tmp" / ("replay" if replay else "retrieval" if args.retrieval_only else "mock")
+        out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / f"eval_results_{args.dataset}.json"
     md_path = out_dir / f"eval_report_{args.dataset}.md"
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -435,3 +492,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

@@ -10,8 +10,15 @@ _WORD_RE = re.compile(r"[a-z0-9]+")
 
 
 def _norm_label(label: str) -> str:
+    label = label.lower()
+    if "bid submission" in label:
+        return "bid submission deadline"
+    if "annual turnover" in label:
+        return "annual turnover"
+    if "resolution" in label and ("deadline" in label or "sla" in label):
+        return "resolution"
     tokens = [t for t in _WORD_RE.findall(label.lower()) if len(t) > 1]
-    stop = {"maximum", "minimum", "revised", "updated", "new", "old", "per", "of", "the", "for", "and", "in"}
+    stop = {"revised", "updated", "new", "old", "per", "of", "the", "for", "and", "in"}
     core = [t for t in tokens if t not in stop]
     return " ".join(sorted(core or tokens))
 
@@ -20,7 +27,7 @@ def _norm_value(value: str) -> str:
     val = value.lower().strip()
     val = re.sub(r"[,\s]+", "", val)
     val = val.replace("rs.", "₹").replace("inr", "₹")
-    return val
+    return val.replace("at", "") if re.match(r"^\d{4}-", val) else val
 
 
 def _label_overlap(lbl_a: str, lbl_b: str) -> float:
@@ -55,7 +62,8 @@ def detect_conflicts(
         nl_a, raw_a, val_a, pa = records[i]
         for j in range(i + 1, len(records)):
             nl_b, raw_b, val_b, pb = records[j]
-            if pa.doc_id == pb.doc_id:
+            from .procurement import linked
+            if not (linked(pa,pb) or linked(pb,pa)):
                 continue
             if _label_overlap(nl_a, nl_b) < 0.5:
                 continue
@@ -67,14 +75,22 @@ def detect_conflicts(
                 continue
             seen_pairs.add(pair_key)
 
-            # Prefer reporting topic overlaps relevant to the user query (if provided).
-            topic_tokens = set((nl_a + " " + nl_b).split())
-            if q_tokens and len(q_tokens) >= 2 and not (q_tokens & topic_tokens):
-                # Still keep explicit supersession-linked conflicts.
-                a_sup_b = bool(pa.metadata.supersedes_ref and pa.metadata.supersedes_ref.lower() in pb.metadata.ref_no.lower())
-                b_sup_a = bool(pb.metadata.supersedes_ref and pb.metadata.supersedes_ref.lower() in pa.metadata.ref_no.lower())
-                if not (a_sup_b or b_sup_a):
-                    continue
+            # A document link alone does not make every change relevant.
+            terms = set(nl_a.split()) & set(nl_b.split())
+            if q_tokens and not (terms - {"max", "min", "fee", "period", "date", "hp", "ac", "dc"}) & q_tokens:
+                continue
+            def capacity(text):
+                match = re.search(r"(\d+(?:\.\d+)?)\s*hp\b", text.lower())
+                return match.group(1) if match else None
+
+            sizes = {capacity(t) for t in (raw_a, raw_b, query)} - {None}
+            if len(sizes) > 1:
+                continue
+            # Repeated unqualified column names cannot identify a row.
+            if any(len({entry["value"] for entry in page.metadata.key_numbers
+                        if entry.get("label") == label}) > 1 and not page.metadata.supersedes_ref
+                   for page, label in ((pa, raw_a), (pb, raw_b))):
+                continue
 
             # Determine which document appears newer / superseding.
             hint = "Verify manually which document is authoritative."
@@ -84,7 +100,7 @@ def detect_conflicts(
                 hint = f"{pb.doc_id} explicitly supersedes {pa.doc_id}."
             elif pa.metadata.date and pb.metadata.date and pa.metadata.date != pb.metadata.date:
                 newer = pa.doc_id if pa.metadata.date > pb.metadata.date else pb.doc_id
-                hint = f"Prefer {newer} (later effective date)."
+                hint = f"{newer} has a later document date. Confirm applicability manually."
 
             findings.append(
                 ConflictFinding(

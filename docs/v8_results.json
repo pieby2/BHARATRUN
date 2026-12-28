@@ -1,0 +1,940 @@
+{
+  "scores": [
+    {
+      "Method": "Dense",
+      "R@1": 57,
+      "R@3": 76
+    },
+    {
+      "Method": "BM25",
+      "R@1": 69,
+      "R@3": 84
+    },
+    {
+      "Method": "RRF",
+      "R@1": 66,
+      "R@3": 84
+    }
+  ],
+  "ranks": [
+    {
+      "ID": "vidore_000",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_001",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_002",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_003",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_004",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_005",
+      "BM25": 1,
+      "Dense": 3,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_006",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_007",
+      "BM25": 0,
+      "Dense": 4,
+      "RRF": 5
+    },
+    {
+      "ID": "vidore_008",
+      "BM25": 1,
+      "Dense": 4,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_009",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_010",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_011",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_012",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_013",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_014",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_015",
+      "BM25": 1,
+      "Dense": 0,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_016",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_017",
+      "BM25": 2,
+      "Dense": 1,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_018",
+      "BM25": 2,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_019",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_020",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_021",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_022",
+      "BM25": 1,
+      "Dense": 3,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_023",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_024",
+      "BM25": 2,
+      "Dense": 0,
+      "RRF": 3
+    },
+    {
+      "ID": "vidore_025",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_026",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_027",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_028",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_029",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_030",
+      "BM25": 1,
+      "Dense": 0,
+      "RRF": 3
+    },
+    {
+      "ID": "vidore_031",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_032",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_033",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_034",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_035",
+      "BM25": 0,
+      "Dense": 3,
+      "RRF": 5
+    },
+    {
+      "ID": "vidore_036",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_037",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_038",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_039",
+      "BM25": 3,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_040",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_041",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_042",
+      "BM25": 1,
+      "Dense": 0,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_043",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_044",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_045",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_046",
+      "BM25": 0,
+      "Dense": 1,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_047",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_048",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_049",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_050",
+      "BM25": 2,
+      "Dense": 0,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_051",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_052",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_053",
+      "BM25": 2,
+      "Dense": 2,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_054",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_055",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_056",
+      "BM25": 2,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_057",
+      "BM25": 3,
+      "Dense": 0,
+      "RRF": 3
+    },
+    {
+      "ID": "vidore_058",
+      "BM25": 1,
+      "Dense": 3,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_059",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_060",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_061",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_062",
+      "BM25": 0,
+      "Dense": 2,
+      "RRF": 4
+    },
+    {
+      "ID": "vidore_063",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_064",
+      "BM25": 1,
+      "Dense": 3,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_065",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_066",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_067",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_068",
+      "BM25": 1,
+      "Dense": 4,
+      "RRF": 3
+    },
+    {
+      "ID": "vidore_069",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_070",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_071",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_072",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_073",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_074",
+      "BM25": 0,
+      "Dense": 1,
+      "RRF": 4
+    },
+    {
+      "ID": "vidore_075",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_076",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_077",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_078",
+      "BM25": 2,
+      "Dense": 0,
+      "RRF": 3
+    },
+    {
+      "ID": "vidore_079",
+      "BM25": 1,
+      "Dense": 3,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_080",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_081",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_082",
+      "BM25": 3,
+      "Dense": 0,
+      "RRF": 6
+    },
+    {
+      "ID": "vidore_083",
+      "BM25": 2,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_084",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_085",
+      "BM25": 3,
+      "Dense": 1,
+      "RRF": 2
+    },
+    {
+      "ID": "vidore_086",
+      "BM25": 4,
+      "Dense": 0,
+      "RRF": 5
+    },
+    {
+      "ID": "vidore_087",
+      "BM25": 0,
+      "Dense": 0,
+      "RRF": 0
+    },
+    {
+      "ID": "vidore_088",
+      "BM25": 3,
+      "Dense": 4,
+      "RRF": 3
+    },
+    {
+      "ID": "vidore_089",
+      "BM25": 2,
+      "Dense": 0,
+      "RRF": 4
+    },
+    {
+      "ID": "vidore_090",
+      "BM25": 3,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_091",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_092",
+      "BM25": 1,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_093",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_094",
+      "BM25": 1,
+      "Dense": 4,
+      "RRF": 3
+    },
+    {
+      "ID": "vidore_095",
+      "BM25": 4,
+      "Dense": 2,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_096",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_097",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_098",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    },
+    {
+      "ID": "vidore_099",
+      "BM25": 1,
+      "Dense": 1,
+      "RRF": 1
+    }
+  ],
+  "errors": [
+    {
+      "ID": "stress004",
+      "Question": "Original bid deadline in URJA-2024/710?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress013",
+      "Question": "Original EMD for 7.5 HP in URJA-2025/711 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress014",
+      "Question": "Original bid deadline in URJA-2025/711?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress024",
+      "Question": "Original bid deadline in URJA-2024/712?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress033",
+      "Question": "Original EMD for 5 HP in URJA-2025/713 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress034",
+      "Question": "Original bid deadline in URJA-2025/713?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress044",
+      "Question": "Original bid deadline in URJA-2024/714?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress053",
+      "Question": "Original EMD for 7.5 HP in URJA-2025/715 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress054",
+      "Question": "Original bid deadline in URJA-2025/715?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress063",
+      "Question": "Original EMD for 7.5 HP in URJA-2024/716 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress064",
+      "Question": "Original bid deadline in URJA-2024/716?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress074",
+      "Question": "Original bid deadline in URJA-2025/717?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress083",
+      "Question": "Original EMD for 7.5 HP in URJA-2024/718 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress084",
+      "Question": "Original bid deadline in URJA-2024/718?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress094",
+      "Question": "Original bid deadline in URJA-2025/719?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress103",
+      "Question": "Original EMD for 3 HP in URJA-2024/720 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "ABSTAIN",
+      "Answer": "Could not verify every source quote after one retry."
+    },
+    {
+      "ID": "stress104",
+      "Question": "Original bid deadline in URJA-2024/720?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress112",
+      "Question": "Quantity for 5 HP in the original URJA-2025/721?",
+      "Expected": "ANSWERED",
+      "Observed": "ABSTAIN",
+      "Answer": "Could not verify every source quote after one retry."
+    },
+    {
+      "ID": "stress113",
+      "Question": "Original EMD for 5 HP in URJA-2025/721 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "ABSTAIN",
+      "Answer": "Could not verify every source quote after one retry."
+    },
+    {
+      "ID": "stress114",
+      "Question": "Original bid deadline in URJA-2025/721?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress123",
+      "Question": "Original EMD for 3 HP in URJA-2024/722 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress124",
+      "Question": "Original bid deadline in URJA-2024/722?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress133",
+      "Question": "Original EMD for 3 HP in URJA-2025/723 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "ABSTAIN",
+      "Answer": "Could not verify every source quote after one retry."
+    },
+    {
+      "ID": "stress134",
+      "Question": "Original bid deadline in URJA-2025/723?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress143",
+      "Question": "Original EMD for 7.5 HP in URJA-2024/724 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress144",
+      "Question": "Original bid deadline in URJA-2024/724?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress154",
+      "Question": "Original bid deadline in URJA-2025/725?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress163",
+      "Question": "Original EMD for 3 HP in URJA-2024/726 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "ABSTAIN",
+      "Answer": "Could not verify every source quote after one retry."
+    },
+    {
+      "ID": "stress164",
+      "Question": "Original bid deadline in URJA-2024/726?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress173",
+      "Question": "Original EMD for 7.5 HP in URJA-2025/727 before amendments?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress174",
+      "Question": "Original bid deadline in URJA-2025/727?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress184",
+      "Question": "Original bid deadline in URJA-2024/728?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    },
+    {
+      "ID": "stress194",
+      "Question": "Original bid deadline in URJA-2025/729?",
+      "Expected": "ANSWERED",
+      "Observed": "CONFLICT",
+      "Answer": "Conflicting values found. Review both sources before relying on either value."
+    }
+  ],
+  "checks": [
+    {
+      "Question": "Latest submission deadline for LIB-87/1?",
+      "Expected": "ANSWERED",
+      "Observed": "ANSWERED",
+      "Answer": "Revised deadline: 2027-03-16 11:45 IST.",
+      "Pass": true
+    },
+    {
+      "Question": "Original deadline for LIB-87/1?",
+      "Expected": "ANSWERED",
+      "Observed": "ANSWERED",
+      "Answer": "Original deadline: 2027-03-04 14:15.",
+      "Pass": true
+    },
+    {
+      "Question": "Compare original and revised deadlines for LIB-87/1?",
+      "Expected": "CONFLICT",
+      "Observed": "CONFLICT",
+      "Answer": "Original deadline: 2027-03-04 14:15. Revised deadline: 2027-03-16 11:45 IST.",
+      "Pass": true
+    },
+    {
+      "Question": "Latest submission deadline for LIB-87/1?",
+      "Expected": "ABSTAIN",
+      "Observed": "ABSTAIN",
+      "Answer": "No unique, verified version for this request.",
+      "Pass": true
+    },
+    {
+      "Question": "Latest submission deadline for LIB-87/1?",
+      "Expected": "ABSTAIN",
+      "Observed": "ABSTAIN",
+      "Answer": "No unique, verified version for this request.",
+      "Pass": true
+    },
+    {
+      "Question": "Latest submission deadline for LIB-87/1?",
+      "Expected": "ABSTAIN",
+      "Observed": "ABSTAIN",
+      "Answer": "No unique, verified version for this request.",
+      "Pass": true
+    },
+    {
+      "Question": "Latest submission deadline for LIB-87/1?",
+      "Expected": "ABSTAIN",
+      "Observed": "ABSTAIN",
+      "Answer": "No unique, verified version for this request.",
+      "Pass": true
+    },
+    {
+      "Question": "Latest submission deadline for LIB-99/7?",
+      "Expected": "ABSTAIN",
+      "Observed": "ABSTAIN",
+      "Answer": "No unique, verified version for this request.",
+      "Pass": true
+    },
+    {
+      "Question": "Latest deadline and eligibility for LIB-87/1?",
+      "Expected": "ABSTAIN",
+      "Observed": "ABSTAIN",
+      "Answer": "Ask for the submission deadline separately from other conditions.",
+      "Pass": true
+    },
+    {
+      "Question": "Is the revised deadline 04 March 2027 for LIB-87/1?",
+      "Expected": "ANSWERED",
+      "Observed": "ANSWERED",
+      "Answer": "Revised deadline: 2027-03-09 17:00 IST.",
+      "Pass": true
+    },
+    {
+      "Question": "LIB-87/1 की संशोधित अंतिम तिथि क्या है?",
+      "Expected": "ANSWERED",
+      "Observed": "ANSWERED",
+      "Answer": "Revised deadline: 2027-03-09 17:00 IST.",
+      "Pass": true
+    },
+    {
+      "Question": "Latest submission deadline for LIB-87/1?",
+      "Expected": "ABSTAIN",
+      "Observed": "ABSTAIN",
+      "Answer": "No unique, verified version for this request.",
+      "Pass": true
+    }
+  ]
+}

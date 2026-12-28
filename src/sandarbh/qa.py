@@ -29,6 +29,7 @@ def _verify_citations(
     raw_citations: list[dict],
     retrieved_pages: list[RetrievedItem],
     page_map: dict[str, PageArtifact],
+    baseline: bool = False,
 ) -> list[Citation]:
     allowed = {(r.doc_id, r.page_no): page_map.get(r.page_id) for r in retrieved_pages}
     verified: list[Citation] = []
@@ -37,21 +38,19 @@ def _verify_citations(
             continue
         doc_id = str(item.get("doc_id", "")).strip()
         try:
-            page_no = int(item.get("page_no", 1))
-        except Exception:
-            page_no = 1
-        quote = str(item.get("quote", "")).strip()
+            page_no = int(item["page_no"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        quote = item.get("quote")
+        quote = quote.strip() if isinstance(quote, str) else ""
         page_obj = allowed.get((doc_id, page_no))
         in_ctx = False
-        if page_obj is not None:
-            if not quote:
-                in_ctx = True
-            else:
-                haystack = _normalize_for_match(page_obj.markdown + " " + page_obj.raw_text_baseline)
-                needle = _normalize_for_match(quote)[:60]
-                in_ctx = needle in haystack or any(
-                    tok in haystack for tok in needle.split() if len(tok) >= 5
-                )
+        if page_obj and quote and not page_obj.parse_abstained:
+            import re
+            needle = _normalize_for_match(quote)
+            source = page_obj.raw_text_baseline if baseline else page_obj.markdown
+            in_ctx = bool(re.search(r"(?<![\w.,])" + re.escape(needle) + r"(?!\w|[.,]\d)",
+                                    _normalize_for_match(source)))
         verified.append(
             Citation(
                 doc_id=doc_id,
@@ -72,6 +71,7 @@ def generate_grounded_answer(
     multi_image: bool = True,
     check_conflicts: bool = True,
     mode_name: str = "sandarbh",
+    repair: bool = False,
 ) -> AnswerResult:
     """Synthesize a cited, conflict-aware, abstention-capable answer via Patram 1.5."""
     if not retrieved_pages:
@@ -108,6 +108,8 @@ def generate_grounded_answer(
         excerpts_text="\n\n".join(excerpt_blocks),
         multi_image=use_images,
     )
+    if repair:
+        prompt += "\nRecheck every quote. Copy complete data rows verbatim, without merging headers. Abstain if unsupported."
     raw_out, latency = client.generate(
         prompt,
         image_paths=image_paths if use_images else None,
@@ -116,10 +118,15 @@ def generate_grounded_answer(
     )
 
     parsed = extract_json_object(raw_out)
-    json_valid = bool(parsed)
+    json_valid = (parsed.get("status") in ("ANSWERED", "CONFLICT", "ABSTAIN")
+                  and isinstance(parsed.get("answer"), str) and bool(parsed["answer"].strip())
+                  and isinstance(parsed.get("citations"), list)
+                  and all(isinstance(c, dict) and isinstance(c.get("doc_id"), str)
+                          and type(c.get("page_no")) is int and isinstance(c.get("quote"), str)
+                          for c in parsed["citations"]))
     raw_status = str(parsed.get("status", "")).upper().strip()
     answer = str(parsed.get("answer", raw_out)).strip()
-    citations = _verify_citations(parsed.get("citations") or [], retrieved_pages, page_map)
+    citations = _verify_citations(parsed["citations"] if json_valid else [], retrieved_pages, page_map, mode_name == "b0_naive_text")
 
     if raw_status in {"ANSWERED", "CONFLICT", "ABSTAIN"}:
         status: AnswerStatus = raw_status  # type: ignore[assignment]
@@ -140,6 +147,11 @@ def generate_grounded_answer(
         )
         if status == "ANSWERED":
             status = "CONFLICT"
+            answer = "Conflicting values found. Review both sources before relying on either value."
+
+    if not json_valid or (status != "ABSTAIN" and not any(c.verified_in_context for c in citations)):
+        status = "ABSTAIN"
+        answer = "The response lacks a valid, matching source quote. Check the retrieved pages."
 
     return AnswerResult(
         query=query,

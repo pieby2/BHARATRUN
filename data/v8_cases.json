@@ -1,0 +1,123 @@
+[
+  [
+    "Latest submission deadline for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: 09/03/2027 at 5 pm IST",
+      "Submission deadline: 16 March 2027 at 11:45 IST"
+    ],
+    "ANSWERED",
+    [
+      "2027-03-16 11:45 IST"
+    ]
+  ],
+  [
+    "Original deadline for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: 09/03/2027 at 5 pm IST",
+      "Submission deadline: 16 March 2027 at 11:45 IST"
+    ],
+    "ANSWERED",
+    [
+      "2027-03-04 14:15"
+    ]
+  ],
+  [
+    "Compare original and revised deadlines for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: 09/03/2027 at 5 pm IST",
+      "Submission deadline: 16 March 2027 at 11:45 IST"
+    ],
+    "CONFLICT",
+    [
+      "2027-03-04",
+      "2027-03-16"
+    ]
+  ],
+  [
+    "Latest submission deadline for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: cancelled"
+    ],
+    "ABSTAIN",
+    []
+  ],
+  [
+    "Latest submission deadline for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Bid deadline: 31/04/2027"
+    ],
+    "ABSTAIN",
+    []
+  ],
+  [
+    "Latest submission deadline for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Submission deadline: 10/03/2027 or 11/03/2027"
+    ],
+    "ABSTAIN",
+    []
+  ],
+  [
+    "Latest submission deadline for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "New deadline will follow"
+    ],
+    "ABSTAIN",
+    []
+  ],
+  [
+    "Latest submission deadline for LIB-99/7?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: 09/03/2027 at 5 pm IST"
+    ],
+    "ABSTAIN",
+    []
+  ],
+  [
+    "Latest deadline and eligibility for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: 09/03/2027 at 5 pm IST"
+    ],
+    "ABSTAIN",
+    []
+  ],
+  [
+    "Is the revised deadline 04 March 2027 for LIB-87/1?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: 09/03/2027 at 5 pm IST"
+    ],
+    "ANSWERED",
+    [
+      "2027-03-09 17:00 IST"
+    ]
+  ],
+  [
+    "LIB-87/1 की संशोधित अंतिम तिथि क्या है?",
+    [
+      "Bid submission end date 04-Mar-2027 2:15 PM. Bid opening date 05-Mar-2027 10:00 AM",
+      "Closing date: 09/03/2027 at 5 pm IST"
+    ],
+    "ANSWERED",
+    [
+      "2027-03-09 17:00 IST"
+    ]
+  ],
+  [
+    "Latest submission deadline for LIB-87/1?",
+    [
+      "Bid opening date: 04/03/2027"
+    ],
+    "ABSTAIN",
+    []
+  ]
+]

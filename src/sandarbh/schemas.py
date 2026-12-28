@@ -160,6 +160,8 @@ class AnswerResult:
     mode: str = "sandarbh"
     conflict_summary: str = ""
     json_valid: bool = True
+    evidence_method: str = "model"
+    retries: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

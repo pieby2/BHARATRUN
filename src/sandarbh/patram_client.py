@@ -21,7 +21,7 @@ from typing import Any
 import requests
 from PIL import Image
 
-from .config import SandarbhConfig, detect_hardware
+from .config import HardwareProfile, SandarbhConfig, detect_hardware
 from .pdf_utils import ensure_max_size
 
 
@@ -33,7 +33,7 @@ def _image_to_data_url(image: Image.Image, max_px: int = 1280) -> str:
     return f"data:image/png;base64,{b64}"
 
 
-def _hash_key(prompt: str, image_paths: list[str]) -> str:
+def _legacy_key(prompt: str, image_paths: list[str]) -> str:
     h = hashlib.sha256()
     h.update(prompt.encode("utf-8"))
     for p in image_paths:
@@ -42,19 +42,29 @@ def _hash_key(prompt: str, image_paths: list[str]) -> str:
     return h.hexdigest()[:20]
 
 
+def _hash_key(prompt: str, image_paths: list[str], settings=()) -> str:
+    digest = hashlib.sha256(json.dumps([prompt, settings]).encode())
+    for path in image_paths:
+        digest.update(hashlib.sha256(Path(path).read_bytes()).digest())
+    return digest.hexdigest()
+
+
 class PatramClient:
     """Thin wrapper around bharatgenai/Patram1.5-7B with caching and fallbacks."""
 
     def __init__(self, config: SandarbhConfig, mock_responses: dict[str, str] | None = None):
         self.config = config
         self.mock_responses = mock_responses or {}
-        self.hw = detect_hardware()
+        self.hw = (HardwareProfile(0, 0, [], 0, "float32", "none", 1024, "Offline mode")
+                   if config.backend in {"cache", "mock"} else detect_hardware())
         self.backend = self._resolve_backend(config.backend)
         self._processor: Any = None
         self._model: Any = None
         self._device: str = "cpu"
         self._response_cache_path = Path(config.cache_dir) / "patram_responses.jsonl"
         self._response_cache: dict[str, str] = {}
+        self.cache_hits = 0
+        self.live_seconds = []
         self._load_response_cache()
 
     def _resolve_backend(self, requested: str) -> str:
@@ -163,9 +173,12 @@ class PatramClient:
     ) -> tuple[str, float]:
         """Run Patram 1.5 inference (or cached/mock replay). Returns (text, latency_s)."""
         img_paths = [str(p) for p in (image_paths or [])]
-        cache_key = _hash_key(prompt, img_paths)
+        cache_key = _hash_key(prompt, img_paths, (
+            self.config.model_id, self.config.quantization, self.config.max_image_px, max_new_tokens
+        )) if self.backend != "mock" else _legacy_key(prompt, img_paths)
 
-        if use_cache and cache_key in self._response_cache:
+        if self.backend != "mock" and use_cache and cache_key in self._response_cache:
+            self.cache_hits += 1
             return self._response_cache[cache_key], 0.0
 
         if self.backend == "mock":
@@ -196,6 +209,7 @@ class PatramClient:
             raise ValueError(f"Unsupported backend: {self.backend}")
         latency = round(time.perf_counter() - t0, 3)
 
+        self.live_seconds.append(latency)
         if use_cache:
             self._save_response_cache(cache_key, text, prompt_tag)
         return text, latency

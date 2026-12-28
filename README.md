@@ -1,136 +1,85 @@
-# Sandarbh — Evidence-Grounded Multi-Document Visual RAG over Patram 1.5
+# Sandarbh | Evidence-grounded document retrieval
 
-**Hackathon:** Patram Innovision Hackathon by BharatGen (HackerEarth)  
-**Track:** Track 2 — *Read, then Retrieve* (Hugging Face open weights: [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B))  
-**License:** Apache 2.0 (synthetic demo corpus: CC0-1.0, zero real PII)
+**Patram Innovision Hackathon · BharatGen · Track 2 — Read, then retrieve**
 
----
+Which tender deadline or deposit still applies when a later corrigendum changes it? Sandarbh helps Indian suppliers, procurement teams and compliance reviewers find the relevant document version, inspect quotations and page evidence, and review ambiguous conditions before acting.
 
-## Why Naive RAG Fails on Indian Multi-Document Packets
+[Two-page technical report](docs/Sandarbh_v8.pdf) · [Results and limitations](docs/FINAL_SUBMISSION.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Live GPU reports](evidence/v5_live_reports.zip) · [Data sources](docs/DATA_SOURCES.md)
 
-Standard **"Patram OCR → fixed chunks → vector search → text LLM"** pipelines silently fail on three everyday Indian document cases:
-1. **Split Tables & Exact IDs:** Fixed-window chunking cuts fee/EMD rows in half, and dense-only search misses exact circular codes like `SYN-DL-2026/11` or `RFP-GP-2026/88`.
-2. **Stale Clauses (Silent Amendments):** When a 2026 amending circular or corrigendum overrides a 2025 Master Direction, naive top-K returns only one doc and answers confidently from the **outdated** rule.
-3. **Unanswerable Trap Questions:** Text-only generation tends to guess instead of using **Patram 1.5's native Abstention**.
+## Try the demo without a GPU
 
-## How Sandarbh Works
+Clone or download this repository, enter its root and use Python 3.11.
 
-1. **Direct Image Parsing (`Patram 1.5 OCR 3.0`):** Zero legacy OCR. Every page image is parsed into faithful Markdown with **intact GFM tables** plus structured JSON metadata (`doc_type`, `ref_no`, `supersedes_ref`, `date`, `entities`, `key_numbers`, `is_readable`).
-2. **Structure-Aware Hybrid Indexing:**
-   - Tables stay **atomic** (never split mid-row) alongside a compact metadata chunk.
-   - **Unicode/Indic-safe BM25** (preserves Devanagari/Indic combining marks & hyphen/slash ref IDs) + **Multilingual Dense (`BAAI/bge-m3`)** fused via **Reciprocal Rank Fusion (RRF)** + ref/table boosts.
-   - **Amendment / Corrigendum Link Expansion:** Automatically pulls superseding/superseded circular pages into the same context window.
-   - Optional **`Qwen/Qwen3-Reranker-0.6B`** cross-encoder hook (`--enable_reranker`).
-3. **Multi-Image Grounded Generation + Conflict Alert + Abstention:**
-   - Feeds the **actual retrieved page images** back into Patram 1.5 `Ask Anything` mode (so numbers/tables are verified directly on pixels!).
-   - Deterministic cross-document **conflict detector** compares `key_numbers` & `supersedes_ref` across retrieved docs.
-   - Outputs strict JSON: `{"status": "ANSWERED | CONFLICT | ABSTAIN", "answer": ..., "citations": [...]}` with citation verification against context.
-
----
-
-## Hardware Auto-Detection (Zero Manual Tweaking)
-
-| Runtime | Auto-Detected Profile | Approx. VRAM |
-| :--- | :--- | :--- |
-| **Kaggle Free (2× Tesla T4, 30 GB)** *(Recommended)* | `float16` sharded across both GPUs (`device_map="auto"`, no quantization loss!) | ~8–10 GB / GPU |
-| **Colab Free (1× Tesla T4, 15 GB)** | `4-bit NF4 bitsandbytes` (`float16` compute) | ~6–8 GB |
-| **L4 / A10 / A100 (22 GB+)** | Native `bfloat16` (or `--backend vllm` OpenAI server) | ~16–18 GB |
-| **CPU-only / Grading Replay** | `--backend cache` (replays cached JSONL outputs deterministically) | 0 GB |
-
-> **Important:** `bharatgenai/Patram1.5-7B` is a **gated** Hugging Face repository. Accept the terms on its model card and export `HF_TOKEN` (or store it in Kaggle/Colab Secrets).
-
----
-
-## Quickstart
-
-### 1. Run on Kaggle (2×T4 — Best Free Option) or Colab (1×T4)
-Open [`notebooks/sandarbh_kaggle_colab.ipynb`](notebooks/sandarbh_kaggle_colab.ipynb), enable GPU (**GPU T4 ×2** on Kaggle or **T4** on Colab), add `HF_TOKEN` as a Secret, and **Run All**.
-
-### 2. Local Setup & Smoke Test (No GPU Required)
 ```bash
-pip install -r requirements.txt
-python scripts/build_synthetic_corpus.py --out_dir data/synthetic_corpus
-python -m unittest tests/test_pipeline.py -v
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-### 3. Single-Command Reproducible Evaluation
-```bash
-# Live full evaluation on PII-free Indian multi-document packet (5 fair variants):
-python eval.py --dataset synthetic --backend hf --out_dir outputs
+1. In Settings choose **cache** with the default toggles. In **Clause-diff query**, select the EMD question for the 5 HP AC Submersible solar pump lot and click **Compare Naive RAG vs. Sandarbh**. The saved Patram comparison displays the revised deposit of Rs 38,000 versus Rs 45,000 and verifies the emitted quotes against the recorded parse.
+2. In **Tender evidence**, choose **RFP-GP-2026/88** and **bid deadline**. Compare the original (5 July 2026, 17:00 IST) and amended (20 July 2026, 17:00 IST) pages and download the JSON amendment report. The updated resolver recognizes explicitly dated references and checks original/revised table rows. Terms without confirmed revisions require review.
+3. In **Benchmark reports**, inspect the historical results. In **Failure analysis**, see the 33 B6 decision errors, external rank comparison and v8 text fixtures.
 
-# External public benchmark (ViDoRe TAT-DQA — CC BY 4.0 annotations, tables + finance):
-python eval.py --dataset vidore --vidore_limit 40 --backend hf --out_dir outputs
+Cache mode displays recorded historical answers and performs local verification. Procurement rules can also use already parsed pages. No new model inference is claimed in this demo.
 
-# Instant zero-GPU deterministic replay from committed cache:
-python eval.py --dataset synthetic --backend cache --out_dir outputs
+## Pipeline
 
-# Test on ANY unseen public PDF folder:
-python scripts/ingest_folder.py --corpus_dir path/to/public_pdfs --backend hf
+```mermaid
+flowchart TD
+    A[PDF or page images] --> B[Patram 1.5-7B]
+    B --> C[Structured text and metadata]
+    C --> D[Atomic tables and retrieval]
+    D --> E[Amendment links]
+    E --> F[Scoped rule or generated answer]
+    F --> G[Quote checks and source pages]
+    G --> H[Answer, conflict or manual review]
 ```
 
-Outputs are written to `outputs/eval_results_<dataset>.json` and `outputs/eval_report_<dataset>.md`.
+The full model path sends page images to Patram. It parses Markdown and extracts document metadata. Tables stay intact in the index. Unicode-aware BM25 and BGE-M3 dense search provide candidate pages. Amendment links expand the context. Scoped rules resolve supported deadlines and exact table fields. Other questions can use Patram with retrieved images and one verification retry. Reviewers inspect original documents and source quotes before relying on a result.
 
-### 4. Launch Side-by-Side Demo UI
+## Measured live v5 results
+
+GPU: dual Tesla T4, Patram 1.5-7B in FP16. The challenge has 200 synthetic questions on 40 pages, including 40 Hindi queries about English documents and 20 unanswerable traps. An additional 20-question original suite and 100-query ViDoRe TAT-DQA external retrieval run were completed.
+
+| Challenge variant | Recall@3 | Key-fact recall | Quote + gold page | Correct status |
+|---|---:|---:|---:|---:|
+| Dense BGE-M3 | 63.06% | 52.50% | 39.82% | 89/200 |
+| BM25 | 100% | 68.06% | 42.50% | 86/200 |
+| B3 hybrid | 100% | 62.78% | 73.77% | 159/200 |
+| B5 adaptive | 100% | 65.00% | 76.79% | 149/200 |
+| B6 verified | 100% | 65.83% | 81.07% | 167/200 |
+
+B6 caught 40/40 expected conflicts and abstained on 20/20 traps. It raised 28 additional false alerts; status accuracy was 83.5%. BM25 recovered more required facts and ranked the external target first more often. A matching quote confirms presence in the parsed context but does not guarantee that every claim is right. Timings are confounded by shared response caches.
+
+| External retrieval (100 queries) | Recall@1 | Recall@3 |
+|---|---:|---:|
+| Dense | 57% | 76% |
+| BM25 | 69% | 84% |
+| B6 verified | 51% | 84% |
+| v8 RRF over archived BM25 + dense rankings | 66% | 84% |
+
+The fusion row is a CPU experiment over saved limited candidate lists. External QA correctness was not measured. [Detailed live evaluation](docs/V5_EVALUATION_RESULTS.md) · [v8 audit results](docs/v8_results.json)
+
+## v8 follow-up and limits
+
+On the frozen Patram parses, fresh local retrieval and version-aware B7 rules handled 140 of 200 familiar challenge cases. All 140 matched expected status and required fact strings, including 40 comparisons with both values and the linked citations. One of two original cases handled matched. The rules were developed after inspecting failures on the challenge, so this is development-set evidence. The separate 12 developer-authored text checks all passed. They supply links and parsed text directly and do not test OCR, retrieval or independent public scans. The v7 full GPU run was interrupted. The remaining 60 challenge cases are outside the rules-only result. Independent public-document evaluation and fresh end-to-end v8 inference remain next steps.
+
+## Reproduce the results
+
 ```bash
-streamlit run app.py
+python -m unittest discover -s tests -v
+python evaluate.py --mode reproduce
 ```
 
----
+The single evaluation command checks recorded predictions and citations, recomputes benchmark scores, and runs the v8 experiments. It runs on CPU with the bundled data. The public live report archive contains unchanged original GPU reports and the environment manifest. See [data provenance](docs/DATA_SOURCES.md).
 
-## Verified Live Results (`bharatgenai/Patram1.5-7B` on Kaggle `GPU T4 x2`, `float16`, `222` cached calls)
+For fresh end-to-end inference, install `requirements-gpu.txt` in a CUDA environment and authorize access to [Patram](https://huggingface.co/bharatgenai/Patram1.5-7B) via HF_TOKEN stored as a secret. Use `python evaluate.py --mode live` or the [Kaggle fixed notebook](notebooks/Sandarbh_Kaggle_v7_fixed.ipynb) with [its original corpus ZIP](notebooks/sandarbh_original_corpus.zip). This can take several hours. The older notebook snapshots preserve historical methods but their embedded payloads may exceed Kaggle's editor size limit. Use the fixed notebook for future execution.
 
-### 1. Track 2 Core Matrix — `4 Patram 1.5 Formats (+ Real Tesseract OCR) × 3 Chunkers`
+## Submission contents
 
-| Output Format | Chunker | Chunks | Parse s/pg | R@1 | R@3 | R@5 | MRR | NDCG@5 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `tesseract_ocr` *(baseline)* | `element_atomic` | 18 | 0.9 | 0.396 | 0.854 | 1.000 | 0.745 | 0.809 |
-| `plain_text` *(Patram 1.5)* | `element_atomic` | 22 | 23.3 | 0.396 | 0.948 | 1.000 | 0.760 | 0.821 |
-| `markdown` *(Patram 1.5)* | `element_atomic` | 53 | 43.5 | 0.458 | 0.969 | 1.000 | 0.823 | 0.861 |
-| **`html` *(Patram 1.5)*** | **`element_atomic`** | 57 | 43.6 | **0.583** | **1.000** | **1.000** | **0.896** | **0.923** |
-| `json_structured` *(Patram 1.5)* | `element_atomic` | 40 | 42.3 | 0.521 | 0.969 | 1.000 | 0.865 | 0.892 |
+- [Report (2 pages)](docs/Sandarbh_v8.pdf)
+- [Timed demo narration](docs/DEMO_SCRIPT.md)
+- [Submit checklist](docs/SUBMIT.md)
+- [Evaluation script](evaluate.py), [tests](tests), [saved rankings and labels](data/v5_audit.zip)
+- [Source code](src/sandarbh) and dashboard [app.py](app.py)
 
-*(Full 15-row table including `page_level` and `fixed_window` in [outputs/format_chunk_matrix.md](outputs/format_chunk_matrix.md).)*
-
-### 2. Synthetic Indian Multi-Doc Suite v3 (10 pages, 20 queries, CC0-1.0, zero real PII)
-
-| Variant | R@1 | R@3 | R@5 | MRR | NDCG@5 | Token F1 | Key-Fact | Cit Acc | Conflict | Abstain | JSON OK | Fails |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `b0_naive_text` | 0.646 | 0.750 | 0.750 | 0.875 | 0.778 | 0.390 | 0.573 | 0.786 | 0.400 | 1.000 | 1.000 | 9 |
-| `b1_patram_dense` | 0.646 | 0.979 | 0.979 | 0.927 | 0.926 | 0.634 | 0.917 | 0.958 | **1.000** | 1.000 | 1.000 | 1 |
-| `b2_hybrid_text` | 0.521 | **1.000** | **1.000** | 0.865 | 0.894 | **0.662** | 0.948 | 0.960 | 0.800 | 1.000 | 1.000 | 1 |
-| `b3_sandarbh` | 0.521 | **1.000** | **1.000** | 0.865 | 0.894 | 0.543 | **0.979** | 0.958 | **1.000** | **1.000** | **1.000** | **0** |
-| **`b4_sandarbh_rerank`** | **0.771** | **1.000** | **1.000** | **1.000** | **1.000** | 0.529 | 0.917 | **1.000** | **1.000** | **1.000** | **1.000** | **0** |
-
-### 3. External Public Benchmark — `vidore/tatdqa_test` (40 DISTINCT Pages, CC BY 4.0 Annotations, Random `R@3 = 0.075`)
-
-| Variant | R@1 | R@3 | R@5 | MRR | NDCG@5 | CPU Lat (s) | Fails |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `b1_patram_dense` | 0.700 | 0.850 | 0.850 | 0.775 | 0.795 | 0.225 | 6 |
-| `b2_hybrid_text` | 0.675 | 0.875 | 0.875 | 0.771 | 0.798 | 0.231 | 5 |
-| `b3_sandarbh` | 0.675 | 0.875 | 0.875 | 0.771 | 0.798 | 0.232 | 5 |
-| `b4_sandarbh_rerank` | 0.800 | 0.875 | 0.875 | 0.838 | 0.847 | 8.531 | 5 |
-| **`ablation_bm25_only`** | **0.875** | **0.925** | **0.925** | **0.900** | **0.906** | **0.001** | **3** |
-
-*(Full honest analysis — including deictic ViDoRe failure modes — in [docs/SUBMISSION_WRITEUP.md](docs/SUBMISSION_WRITEUP.md).)*
-
----
-
-## Evaluation Matrix (Fair Baselines)
-- **`b0_naive_text`:** Digital text only (`pypdf`) → fixed chunks → dense retrieval → text QA (honestly misses scanned/degraded pages).
-- **`b1_patram_dense`:** Patram 1.5 Markdown → fixed chunks → dense only → text-only QA.
-- **`ablation_bm25_only`:** OCR 3.0 atomic tables → BM25 only (measures dense contribution).
-- **`b2_hybrid_text`:** OCR 3.0 atomic tables → BM25 + `bge-m3` RRF → text-only QA (measures multi-image + conflict/abstention contribution).
-- **`b3_sandarbh`:** Full Sandarbh pipeline (OCR 3.0 atomic tables + metadata + BM25 + `bge-m3` RRF + amendment expansion + Multi-Image Patram QA + Conflict Alert + Abstention).
-
----
-
-## Data Safety & License Compliance
-- **No PII:** Built-in corpus is 100% synthetic (zero real Aadhaar, PAN, bank, or medical records).
-- **External Benchmark:** `vidore/tatdqa_test` (CC BY 4.0 annotations; underlying document licenses remain with original publishers). We explicitly avoid non-commercial-only datasets (`FUNSD`, `MMLongBench-Doc`, `OmniDocBench`) for commercial-ready framing.
-- **No test-set training:** Zero fine-tuning or gradient updates performed.
-
-## Open-Source Acknowledgments
-- [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) (Apache 2.0)
-- [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) (MIT)
-- [`Qwen/Qwen3-Reranker-0.6B`](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) (optional, Apache 2.0)
-- [`vidore/tatdqa_test`](https://huggingface.co/datasets/vidore/tatdqa_test) (CC BY 4.0 annotations)
+Code: Apache-2.0. Synthetic corpus: CC0-1.0. External benchmark: ViDoRe TAT-DQA (CC BY 4.0), see [data sources](docs/DATA_SOURCES.md). Model weights and external assets retain their original terms.

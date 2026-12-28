@@ -180,6 +180,23 @@ class DenseEncoderIndex:
         return (self._mat @ q_emb).tolist()
 
 
+def route_query(query):
+    """Use exact code or equipment size matches before semantic similarity."""
+    if re.search(r"\b[a-z0-9]+(?:[-/][a-z0-9]+){2,}\b|\b\d+(?:\.\d+)?\s*hp\b", query, re.I):
+        return "bm25"
+    return "hybrid"
+
+
+def route_v2(query):
+    if re.search(r"amend|supersed|corrigendum|revis|conflict|संशोधन", query, re.I):
+        return "hybrid"
+    if route_query(query) == "bm25":
+        return "bm25"
+    if re.search(r"[\u0900-\u097f]", query):
+        return "dense"
+    return "hybrid"
+
+
 class HybridRetriever:
     """BM25 + Multilingual Dense + RRF + Amendment/Supersession graph expansion."""
 
@@ -199,12 +216,17 @@ class HybridRetriever:
         texts = [c.text for c in chunks]
         self.bm25 = IndicBM25(texts)
         self.dense: DenseEncoderIndex | None = None
-        if mode in {"dense", "hybrid"} and config.enable_dense:
-            self.dense = DenseEncoderIndex(
-                config.embedding_model_id,
-                texts,
-                use_fallback=force_dense_fallback,
-            )
+        if mode in {"dense", "hybrid", "adaptive"} and config.enable_dense:
+            # Evaluation owns this cache, so uploaded UI documents never cross sessions.
+            cache = getattr(config, "_eval_indexes", None)
+            key = (config.embedding_model_id, tuple(texts), force_dense_fallback)
+            if cache is not None and key in cache:
+                self.dense = cache[key]
+            else:
+                self.dense = DenseEncoderIndex(config.embedding_model_id, texts, use_fallback=force_dense_fallback)
+                if cache is not None:
+                    cache.clear()
+                    cache[key] = self.dense
         # Pre-compute ref_no -> page_ids and supersedes edges for amendment linking.
         self.ref_to_pages: dict[str, set[str]] = {}
         self.supersedes_edges: dict[str, set[str]] = {}
@@ -256,6 +278,11 @@ class HybridRetriever:
         """Return ranked unique document pages with fusion signal transparency."""
         if not self.chunks:
             return []
+        mode = route_query(query) if self.mode == "adaptive" else self.mode
+        if self.mode == "adaptive_v2":
+            mode = route_v2(query)
+            if mode == "dense" and (self.dense is None or self.dense.backend_name == "char_ngram_fallback"):
+                mode = "hybrid"
         k_pages = top_k_pages or self.config.top_k_pages
         do_expand = (
             self.config.enable_amendment_expansion
@@ -266,7 +293,7 @@ class HybridRetriever:
         q_lower = query.lower()
 
         bm25_scores = self.bm25.scores(query)
-        dense_scores = self.dense.scores(query) if self.dense is not None else [0.0] * len(self.chunks)
+        dense_scores = self.dense.scores(query) if mode != "bm25" and self.dense is not None else [0.0] * len(self.chunks)
 
         bm25_ranks = self._ranks(bm25_scores)
         dense_ranks = self._ranks(dense_scores)
@@ -278,14 +305,16 @@ class HybridRetriever:
                 "bm25": round(bm25_scores[idx], 4),
                 "dense": round(dense_scores[idx], 4),
             }
-            if self.mode == "bm25":
+            if self.mode in {"adaptive", "adaptive_v2"}:
+                signals["route_" + mode] = 1.0
+            if mode == "bm25":
                 score = bm25_scores[idx]
-            elif self.mode == "dense":
+            elif mode == "dense":
                 score = dense_scores[idx]
             else:
                 if bm25_scores[idx] > 0:
                     score += self.config.bm25_weight / (rrf_k + bm25_ranks[idx])
-                if self.dense is not None:
+                if dense_scores[idx] > 0:
                     score += self.config.dense_weight / (rrf_k + dense_ranks[idx])
                 # Keep metadata chunks as supportive routing signals, not noise drowning body matches.
                 if ch.chunk_type == "metadata":
@@ -301,8 +330,27 @@ class HybridRetriever:
                     t_boost = 0.15 / rrf_k
                     score += t_boost
                     signals["table_boost"] = round(t_boost, 5)
+            if (mode == "bm25" and bm25_scores[idx] <= 0
+                    or mode == "dense" and dense_scores[idx] <= 0
+                    or mode == "hybrid" and max(bm25_scores[idx], dense_scores[idx]) <= 0):
+                continue
+            if self.mode == "adaptive_v2" and ch.chunk_type == "table" and re.search(
+                    r"quantity|cost|price|amount|fee|rate|qty|emd|मात्रा|कीमत", q_lower):
+                from .evidence import rows
+                if any(re.search(r"(?<![\w.])"+re.escape(v[0].lower())+r"(?!\w)", q_lower)
+                       for _,v,_ in rows(ch.text) if len(v[0]) >= 4):
+                    score *= 1.5
+                    signals["row_match"] = 1.0
             fused.append((idx, score, signals))
 
+        if self.mode in {"adaptive", "adaptive_v2"} and mode == "bm25" and not fused:
+            from copy import copy
+            fallback = copy(self)
+            fallback.mode = "hybrid"
+            hits = fallback.retrieve(query, k_pages, do_expand)
+            for hit in hits:
+                hit.signals["route_hybrid"] = 1.0
+            return hits
         fused.sort(key=lambda x: x[1], reverse=True)
         top_chunks = fused[: max(self.config.top_k_chunks, k_pages * 2)]
 
